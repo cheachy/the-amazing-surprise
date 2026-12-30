@@ -72,7 +72,7 @@ export const SCREEN_TWO_CONTENT = {
   ],
   finalPanel: {
     heading: 'JUST A FEW IDEAS...',
-    secondaryHeading: 'WE DON\'T HAVE TO DO THEM ALL, BUT I HOPE WE CAN TRY A FEW',
+    secondaryHeading: 'WE DON\'T HAVE TO DO THEM ALL BUT I HOPE WE CAN TRY A FEW',
     reveal: "THERE'S ONE MORE THING.",
     closing: 'TO BE CONTINUED...',
   },
@@ -82,11 +82,6 @@ export const SCREEN_PLACEHOLDERS = {
   3: {
     screen: 3,
     title: 'SCREEN 3',
-    message: 'This screen will be added in a future sprint.',
-  },
-  4: {
-    screen: 4,
-    title: 'SCREEN 4',
     message: 'This screen will be added in a future sprint.',
   },
 };

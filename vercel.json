@@ -2,7 +2,6 @@
   "rewrites": [
     { "source": "/screen/2", "destination": "/index.html" },
     { "source": "/anniversary", "destination": "/index.html" },
-    { "source": "/screen/3", "destination": "/index.html" },
-    { "source": "/screen/4", "destination": "/index.html" }
+    { "source": "/screen/3", "destination": "/index.html" }
   ]
 }

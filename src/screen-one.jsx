@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Lock, Wifi, WifiOff } from 'lucide-react';
 import { ScreenTwo } from './screen-two.jsx';
 import { ScreenThree } from './screen-three.jsx';
-import { ScreenFour } from './screen-four.jsx';
 import { AnniversaryGate } from './anniversary-gate.jsx';
 
 const emptyCountdown = { days: '—', hours: '—', minutes: '—', seconds: '—' };
@@ -23,8 +22,7 @@ export function App() {
   const [now, setNow] = useState(0);
   const [screenTwo, setScreenTwo] = useState(null);
   const [screenThree, setScreenThree] = useState(null);
-  const [screenFour, setScreenFour] = useState(null);
-  const [route, setRoute] = useState(() => window.location.pathname === '/screen/2' ? 'screen-two' : window.location.pathname === '/screen/3' ? 'screen-three' : window.location.pathname === '/screen/4' ? 'screen-four' : window.location.pathname === '/anniversary' ? 'anniversary' : 'cover');
+  const [route, setRoute] = useState(() => window.location.pathname === '/screen/2' ? 'screen-two' : window.location.pathname === '/screen/3' ? 'screen-three' : window.location.pathname === '/anniversary' ? 'anniversary' : 'cover');
 
   useEffect(() => {
     let alive = true;
@@ -47,10 +45,10 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const screenNumber = ({ '/screen/2': 2, '/screen/3': 3, '/screen/4': 4 })[window.location.pathname];
+    const screenNumber = ({ '/screen/2': 2, '/screen/3': 3 })[window.location.pathname];
     if (!screenNumber) return undefined;
     let alive = true;
-    fetch(`/api/screen-${['', '', 'two', 'three', 'four'][screenNumber]}`, { cache: 'no-store' }).then(async (response) => {
+    fetch(`/api/screen-${['', '', 'two', 'three'][screenNumber]}`, { cache: 'no-store' }).then(async (response) => {
       if (response.status === 401) {
         if (alive) {
           window.history.replaceState(null, '', '/anniversary');
@@ -63,8 +61,7 @@ export function App() {
     }).then((data) => {
       if (!alive || !data) return;
       if (screenNumber === 2) setScreenTwo(data);
-      else if (screenNumber === 3) setScreenThree(data);
-      else setScreenFour(data);
+      else setScreenThree(data);
     }).catch(() => {
       if (!alive) return;
       window.history.replaceState(null, '', '/');
@@ -102,7 +99,6 @@ export function App() {
 
   if (route === 'screen-two' && screenTwo) return <ScreenTwo data={screenTwo} />;
   if (route === 'screen-three' && screenThree) return <ScreenThree data={screenThree} />;
-  if (route === 'screen-four' && screenFour) return <ScreenFour data={screenFour} />;
   if (route === 'anniversary' && unlocked) return <AnniversaryGate />;
 
   return <main className="cover-shell">

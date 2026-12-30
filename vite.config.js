@@ -46,17 +46,6 @@ function localServerEndpoints(serverEnv, mode) {
         }
       });
 
-      server.middlewares.use('/api/screen-four', (request, response) => {
-        if (request.method !== 'GET') return respond(response, 405, { error: 'method_not_allowed' });
-        try {
-          if (!getReleaseSnapshot(serverEnv, mode).unlocked) return respond(response, 403, { error: 'locked' });
-          if (!hasVerifiedAnniversary(request, serverEnv, mode)) return respond(response, 401, { error: 'anniversary_verification_required' });
-          return respond(response, 200, SCREEN_PLACEHOLDERS[4]);
-        } catch {
-          return respond(response, 500, { error: 'release_configuration_error' });
-        }
-      });
-
       server.middlewares.use('/api/anniversary-check', (request, response) => {
         if (request.method !== 'POST') return respond(response, 405, { error: 'method_not_allowed' });
         let rawBody = '';
