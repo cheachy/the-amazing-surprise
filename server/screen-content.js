@@ -71,11 +71,9 @@ export const SCREEN_TWO_CONTENT = {
     },
   ],
   finalPanel: {
-    label: 'SPECIAL EDITION · FINAL PANEL',
-    heading: 'ALL MISSIONS BRIEFED!',
-    secondaryHeading: 'BUT WAIT, BABI...',
+    heading: 'JUST A FEW IDEAS...',
+    secondaryHeading: 'WE DON\'T HAVE TO DO THEM ALL, BUT I HOPE WE CAN TRY A FEW',
     reveal: "THERE'S ONE MORE THING.",
-    message: 'Our next chapter has a little something special waiting for you.',
     closing: 'TO BE CONTINUED...',
   },
 };

@@ -49,7 +49,6 @@ function MissionCard({ mission, index, expanded, accepted, onToggle, onAccept, r
         <button className={`mission-accept${accepted ? ' is-accepted' : ''}`} type="button" onClick={onAccept} aria-pressed={accepted}>
           {accepted ? 'MISSION ACCEPTED ✓' : 'MISSION ACCEPTED!'}
         </button>
-        <span className="mission-accept-note">{accepted ? 'Glad this one sounds fun.' : 'Optional · accepting is not completing.'}</span>
       </motion.div>}
     </AnimatePresence>
   </motion.article>;
@@ -100,7 +99,6 @@ export function ScreenTwo({ data }) {
 
       <section className="mission-board-section" id="mission-board" aria-labelledby="mission-board-heading">
         <div className="mission-board-heading">
-          <span className="mission-section-label">SIX MISSIONS · ONE TEAM</span>
           <h2 id="mission-board-heading">{data?.boardHeading}</h2>
         </div>
         <div className="mission-grid">
@@ -118,11 +116,9 @@ export function ScreenTwo({ data }) {
       </section>
 
       <section className="mission-final-panel" aria-labelledby="mission-final-heading">
-        <span className="mission-final-label">{data?.finalPanel?.label}</span>
         <h2 id="mission-final-heading">{data?.finalPanel?.heading}</h2>
         <p className="mission-final-secondary">{data?.finalPanel?.secondaryHeading}</p>
         <p className="mission-final-reveal">{data?.finalPanel?.reveal}</p>
-        <p className="mission-final-message">{data?.finalPanel?.message}</p>
         <strong className="mission-final-closing">{data?.finalPanel?.closing}</strong>
         <button className="mission-continue" type="button" onClick={continueToScreenThree} disabled={navigating} aria-label="Continue to Our Song">
           <ArrowRight size={20} strokeWidth={2.5} aria-hidden="true" />
