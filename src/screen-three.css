@@ -16,8 +16,8 @@
 .letter-music { min-width: 0; padding: 20px; border: 1px solid #171717; border-radius: 5px; background: #f1efe5; box-shadow: 5px 5px 0 #c52e32; }
 .letter-music h2 { margin: 10px 0 2px; font: 800 27px/.98 'Barlow Condensed', Impact, sans-serif; }
 .letter-music-artist { margin: 0 0 14px; color: #173d65; font-size: 13px; }
-.letter-video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #171717; }
-.letter-video-frame iframe { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; min-width: 100%; min-height: 100%; border: 0; }
+.letter-player-frame { position: relative; width: 100%; height: 152px; overflow: hidden; border-radius: 12px; }
+.letter-player-frame iframe { position: absolute; inset: 0; display: block; width: 100% !important; height: 152px !important; border: 0; }
 .letter-play-hint { margin: 11px 0 0; color: #173d65; font-size: 11px; line-height: 1.4; }
 @media (max-width: 700px) {
   .letter-screen { min-height: 100svh; padding: 16px; }

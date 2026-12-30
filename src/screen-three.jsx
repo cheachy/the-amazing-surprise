@@ -6,8 +6,9 @@ import './screen-three.css';
 const LETTER_BODY = '[LETTER CONTENT PLACEHOLDER]';
 const LETTER_SIGN_OFF = '[YOUR SIGN-OFF PLACEHOLDER]';
 
-// Official Taylor Swift YouTube lyric video for “invisible string”.
-const YOUTUBE_VIDEO_ID = 'OuFnpmGwg5k';
+// Verified Spotify track: Taylor Swift, “invisible string”.
+const SPOTIFY_TRACK_URL = 'https://open.spotify.com/track/5r3lVaW6bGDCalsJsxXoIh';
+const SPOTIFY_TRACK_ID = SPOTIFY_TRACK_URL.split('/track/')[1].split('?')[0];
 
 function PersonalLetter() {
   return <article className="letter-paper" aria-labelledby="personal-letter-heading">
@@ -18,20 +19,20 @@ function PersonalLetter() {
   </article>;
 }
 
-function YouTubePlayer() {
+function SpotifyPlayer() {
   return <aside className="letter-music" aria-label="Theme song">
     <span className="letter-music-kicker">THE THEME SONG</span>
     <h2>invisible string</h2>
     <p className="letter-music-artist">Taylor Swift</p>
-    <div className="letter-video-frame">
+    <div className="letter-player-frame">
       <iframe
-        title="Taylor Swift — invisible string (Official Lyric Video)"
-        src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&playsinline=1&rel=0`}
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        title="Spotify player for invisible string by Taylor Swift"
+        src={`https://open.spotify.com/embed/track/${SPOTIFY_TRACK_ID}?utm_source=generator&autoplay=1`}
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         loading="lazy"
       />
     </div>
-    <p className="letter-play-hint">If playback doesn’t start, press Play in YouTube.</p>
+    <p className="letter-play-hint">Play this full in your Spotify while reading.</p>
   </aside>;
 }
 
@@ -68,7 +69,7 @@ export function ScreenThree() {
     >
       <motion.div className="letter-reveal-flap" aria-hidden="true" initial={{ rotateX: 0 }} animate={{ rotateX: -180 }} transition={{ duration: reduceMotion ? 0 : .42, ease: 'easeInOut' }} />
       <PersonalLetter />
-      <YouTubePlayer />
+      <SpotifyPlayer />
     </motion.section>}
   </main>;
 }
