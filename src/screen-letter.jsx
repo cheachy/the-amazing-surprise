@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import './screen-three.css';
+import './screen-letter.css';
 
 // Add the personal letter and sign-off here when they're ready.
 const LETTER_BODY = '[LETTER CONTENT PLACEHOLDER]';

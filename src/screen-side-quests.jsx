@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Film, Gamepad2, Heart, MapPin, Phone, Trophy } from 'lucide-react';
-import './screen-two.css';
+import './screen-side-quests.css';
 
 const artworkIcons = {
   phone: Phone,

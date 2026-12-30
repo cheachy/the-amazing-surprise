@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Lock, Wifi, WifiOff } from 'lucide-react';
-import { ScreenTwo } from './screen-two.jsx';
-import { ScreenThree } from './screen-three.jsx';
+import { ScreenTwo } from './screen-side-quests.jsx';
+import { ScreenThree } from './screen-letter.jsx';
 import { AnniversaryGate } from './anniversary-gate.jsx';
 
 const emptyCountdown = { days: '—', hours: '—', minutes: '—', seconds: '—' };
