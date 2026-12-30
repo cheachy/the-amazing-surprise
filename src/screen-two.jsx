@@ -76,7 +76,12 @@ export function ScreenTwo({ data }) {
     } catch { setNavigating(false); }
   };
 
-  return <main className="mission-screen">
+  return <motion.main
+    className="mission-screen"
+    initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: reduceMotion ? 0 : .4, ease: 'easeOut' }}
+  >
     <div className="mission-page">
       <header className="mission-page-header">
         <div className="mission-edition-row"><span className="mission-issue">{data?.issue}</span><span className="mission-edition">{data?.edition}</span></div>
@@ -125,5 +130,5 @@ export function ScreenTwo({ data }) {
         </button>
       </section>
     </div>
-  </main>;
+  </motion.main>;
 }

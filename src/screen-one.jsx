@@ -99,9 +99,15 @@ export function App() {
 
   if (route === 'screen-two' && screenTwo) return <ScreenTwo data={screenTwo} />;
   if (route === 'screen-three' && screenThree) return <ScreenThree data={screenThree} />;
+  if ((route === 'screen-two' && !screenTwo) || (route === 'screen-three' && !screenThree)) return null;
   if (route === 'anniversary' && unlocked) return <AnniversaryGate />;
 
-  return <main className="cover-shell">
+  return <motion.main
+    className="cover-shell"
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: .4, ease: 'easeOut' }}
+  >
     <div className="paper-grain" aria-hidden="true" />
     <div className="cover-frame">
       <div className="cover-content">
@@ -130,5 +136,5 @@ export function App() {
       <div className="web-corner web-corner-left" aria-hidden="true" /><div className="web-corner web-corner-right" aria-hidden="true" />
     </div>
     <div className="screen-reader-status" role="status">{clock ? <><Wifi size={1} /> Release status verified by server.</> : 'Waiting for server time verification.'}</div>
-  </main>;
+  </motion.main>;
 }
