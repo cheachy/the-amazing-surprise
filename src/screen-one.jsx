@@ -22,7 +22,7 @@ export function App() {
   const [now, setNow] = useState(0);
   const [screenTwo, setScreenTwo] = useState(null);
   const [screenThree, setScreenThree] = useState(null);
-  const [route, setRoute] = useState(() => window.location.pathname === '/screen/2' ? 'screen-two' : window.location.pathname === '/screen/3' ? 'screen-three' : window.location.pathname === '/anniversary' ? 'anniversary' : 'cover');
+  const [route, setRoute] = useState(() => ['/side-quests', '/screen/2'].includes(window.location.pathname) ? 'screen-two' : ['/letter', '/screen/3'].includes(window.location.pathname) ? 'screen-three' : window.location.pathname === '/anniversary' ? 'anniversary' : 'cover');
 
   useEffect(() => {
     let alive = true;
@@ -45,7 +45,9 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const screenNumber = ({ '/screen/2': 2, '/screen/3': 3 })[window.location.pathname];
+    if (window.location.pathname === '/screen/2') window.history.replaceState(null, '', '/side-quests');
+    else if (window.location.pathname === '/screen/3') window.history.replaceState(null, '', '/letter');
+    const screenNumber = ({ '/side-quests': 2, '/screen/2': 2, '/letter': 3, '/screen/3': 3 })[window.location.pathname];
     if (!screenNumber) return undefined;
     let alive = true;
     fetch(`/api/screen-${['', '', 'two', 'three'][screenNumber]}`, { cache: 'no-store' }).then(async (response) => {

@@ -71,7 +71,7 @@ export function ScreenTwo({ data }) {
     try {
       const response = await fetch('/api/screen-three', { cache: 'no-store' });
       if (response.status === 401) window.location.assign('/anniversary');
-      else if (response.ok) window.location.assign('/screen/3');
+      else if (response.ok) window.location.assign('/letter');
       else setNavigating(false);
     } catch { setNavigating(false); }
   };

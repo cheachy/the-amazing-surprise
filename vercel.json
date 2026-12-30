@@ -2,6 +2,8 @@
   "rewrites": [
     { "source": "/screen/2", "destination": "/index.html" },
     { "source": "/anniversary", "destination": "/index.html" },
-    { "source": "/screen/3", "destination": "/index.html" }
+    { "source": "/screen/3", "destination": "/index.html" },
+    { "source": "/side-quests", "destination": "/index.html" },
+    { "source": "/letter", "destination": "/index.html" }
   ]
 }
