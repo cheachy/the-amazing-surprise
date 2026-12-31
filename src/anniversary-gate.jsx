@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, Check, Heart, Loader } from 'lucide-react';
+import { ArrowLeft, Check, Loader } from 'lucide-react';
 
 export function AnniversaryGate() {
   const [date, setDate] = useState('');

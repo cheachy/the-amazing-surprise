@@ -1,13 +1,8 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import './screen-letter.css';
-
-// Add the personal letter and sign-off here when they're ready.
-const LETTER_BODY = '[LETTER CONTENT PLACEHOLDER]';
-const LETTER_SIGN_OFF = '[YOUR SIGN-OFF PLACEHOLDER]';
-
-// Verified Spotify track: Taylor Swift, “invisible string”.
-const SPOTIFY_TRACK_URL = 'https://open.spotify.com/track/5r3lVaW6bGDCalsJsxXoIh';
+import { Heart } from 'lucide-react';
+import { LETTER_BODY, LETTER_SIGN_OFF, SPOTIFY_TRACK_URL } from '../server/letter-content.js';
 
 function PersonalLetter() {
   return <article className="letter-paper" aria-labelledby="personal-letter-heading">
@@ -15,22 +10,21 @@ function PersonalLetter() {
     {LETTER_BODY && <p className="letter-body">{LETTER_BODY}</p>}
     {LETTER_SIGN_OFF && <>
       <p className="letter-signoff-label">WITH LOVE,</p>
-      <p className="letter-signoff">{LETTER_SIGN_OFF}</p>
+      <p className="letter-signoff">< Heart size={24}/>{LETTER_SIGN_OFF}</p>
     </>}
   </article>;
 }
 
 function SpotifyPlayer() {
   return <aside className="letter-music" aria-label="Theme song">
-    <span className="letter-music-kicker">THE THEME SONG</span>
-    <h2>invisible string</h2>
+    <span className="letter-music-kicker">LISTEN TO THIS SONG</span>
+    <h2>New Year's Day</h2>
     <p className="letter-music-artist">Taylor Swift</p>
     <a className="letter-spotify-link" href={SPOTIFY_TRACK_URL} target="_blank" rel="noreferrer">
       <span className="letter-spotify-icon" aria-hidden="true">♫</span>
       <span><b>OPEN IN SPOTIFY</b><small>Play the full track while reading</small></span>
       <span className="letter-spotify-arrow" aria-hidden="true">↗</span>
     </a>
-    <p className="letter-play-hint">Play this full in your Spotify while reading.</p>
   </aside>;
 }
 
